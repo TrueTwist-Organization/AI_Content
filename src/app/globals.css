@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+:root {
+  --background: var(--secondary-color, #020617);
+  --card-background: var(--card-bg-color, rgba(11, 17, 32, 0.7));
+  --foreground: #F8FAFC;
+  --secondary-foreground: #94A3B8;
+  --primary: var(--primary-color, #38BDF8);
+  --secondary: var(--primary-color, #818CF8);
+  --accent: var(--primary-color, #F472B6);
+  --glow: var(--primary-glow, rgba(56, 189, 248, 0.5));
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card-background: var(--card-background);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  --animate-shimmer: shimmer 2s linear infinite;
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-border-glow: borderGlow 4s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+@keyframes borderGlow {
+  0% {
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+  }
+  50% {
+    border-color: var(--primary);
+    box-shadow: 0 0 30px var(--glow);
+  }
+  100% {
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+  }
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), sans-serif;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  transition: background-color 0.8s ease-in-out;
+  background-image: 
+    radial-gradient(circle at 0% 0%, var(--glow) 0%, transparent 50%),
+    radial-gradient(circle at 100% 100%, var(--glow) 0%, transparent 50%);
+}
+
+.glass-card {
+  background: var(--card-background);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: borderGlow 6s ease-in-out infinite alternate;
+}
+
+.glass-card:hover {
+  transform: translateY(-4px) scale(1.01);
+  border-color: var(--primary);
+  box-shadow: 0 20px 60px -20px var(--glow);
+}
+
+.gradient-text {
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(135deg, white, var(--primary), white);
+  background-size: 200% auto;
+  animation: shimmer 4s linear infinite;
+}
+
+.gradient-button {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--glow) 100%);
+  color: var(--background); /* Use background color for text to ensure contrast with bright primary */
+  font-weight: 900;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gradient-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 30px -5px var(--glow);
+  filter: brightness(1.1);
+}
+
+.gradient-button::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  transform: rotate(45deg);
+  transition: 0.5s;
+}
+
+.gradient-button:hover::after {
+  left: 120%;
+}
+
+.gradient-button:active {
+  transform: translateY(1px);
+}
+
+/* Beautiful Input Fields */
+input[type="text"],
+textarea,
+select {
+  transition: all 0.3s ease;
+  background: rgba(15, 23, 42, 0.6) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: white !important;
+}
+
+input[type="text"]:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2), inset 0 0 15px rgba(56, 189, 248, 0.1) !important;
+  background: rgba(15, 23, 42, 0.9) !important;
+}
