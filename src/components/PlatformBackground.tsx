@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { FaFacebook, FaInstagram, FaYoutube, FaTwitter, FaLinkedin, FaPinterest } from "react-icons/fa";
+import { FaFacebook, FaInstagram, FaYoutube, FaTwitter, FaXTwitter, FaLinkedin, FaPinterest } from "react-icons/fa6";
 import { Lock } from "lucide-react";
 import { useEffect, useState } from "react";
 
@@ -25,9 +25,9 @@ const getPlatformTheme = (p: string | null) => {
       backgroundColor: '#1A0505', cardBackground: 'rgba(40, 10, 10, 0.7)'
     };
     case 'twitter': return { 
-      primary: '#0EA5E9', secondary: '#38BDF8', accent: '#7DD3FC', 
-      glow: 'rgba(14, 165, 233, 0.4)', icon: FaTwitter, bgGlow: 'rgba(14, 165, 233, 0.12)',
-      backgroundColor: '#04101A', cardBackground: 'rgba(10, 25, 45, 0.7)'
+      primary: '#FFFFFF', secondary: '#F1F5F9', accent: '#E2E8F0', 
+      glow: 'rgba(255, 255, 255, 0.3)', icon: FaXTwitter, bgGlow: 'rgba(255, 255, 255, 0.08)',
+      backgroundColor: '#000000', cardBackground: 'rgba(15, 15, 15, 0.8)'
     };
     case 'linkedin': return { 
       primary: '#1D4ED8', secondary: '#2563EB', accent: '#3B82F6', 

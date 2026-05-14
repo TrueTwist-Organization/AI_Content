@@ -25,14 +25,16 @@ import {
 } from "lucide-react";
 import { useState, useEffect, Suspense } from "react";
 
+import { FaInstagram, FaFacebook, FaYoutube, FaTwitter, FaXTwitter, FaLinkedin, FaPinterest } from "react-icons/fa6";
+
 const getPlatformIcon = (name: string) => {
   switch (name) {
-    case "Instagram": return Camera;
-    case "Facebook": return Share2;
-    case "YouTube": return Video;
-    case "Twitter": return MessageCircle;
-    case "Pinterest": return Bookmark;
-    case "LinkedIn": return Briefcase;
+    case "Instagram": return FaInstagram;
+    case "Facebook": return FaFacebook;
+    case "YouTube": return FaYoutube;
+    case "Twitter": return FaXTwitter;
+    case "Pinterest": return FaPinterest;
+    case "LinkedIn": return FaLinkedin;
     default: return Share2;
   }
 };

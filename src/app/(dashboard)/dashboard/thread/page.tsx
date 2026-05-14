@@ -4,6 +4,7 @@ import { Suspense, useState } from "react";
 import { Copy, Save, RefreshCw, Wand2, Check, Type, Layers } from "lucide-react";
 import { generateContent } from "@/actions/generate";
 import BackButton from "@/components/BackButton";
+import { saveToHistory, saveContent } from "@/lib/storage";
 
 function ThreadGeneratorContent() {
   const searchParams = useSearchParams();

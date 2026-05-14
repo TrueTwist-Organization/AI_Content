@@ -4,6 +4,7 @@ import { Suspense, useState } from "react";
 import { Copy, Save, RefreshCw, Wand2, Check, TrendingUp, Anchor } from "lucide-react";
 import { generateContent } from "@/actions/generate";
 import BackButton from "@/components/BackButton";
+import { saveToHistory, saveContent } from "@/lib/storage";
 
 function ViralHooksGeneratorContent() {
   const searchParams = useSearchParams();

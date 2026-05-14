@@ -4,7 +4,7 @@ import { Copy, FileText, ImageIcon, Search, Zap, Loader2, Type, AlignLeft, UserC
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { fetchSocialProfile, SocialProfile } from "@/actions/social";
-import { FaFacebook, FaInstagram, FaYoutube, FaTwitter, FaLinkedin, FaPinterest } from "react-icons/fa";
+import { FaFacebook, FaInstagram, FaYoutube, FaTwitter, FaXTwitter, FaLinkedin, FaPinterest } from "react-icons/fa6";
 import BackButton from "@/components/BackButton";
 
 function DashboardContent() {
@@ -119,7 +119,7 @@ function DashboardContent() {
                     case 'facebook': return { bg: 'bg-blue-600 shadow-blue-500/20', icon: <FaFacebook size={28} className="text-white" /> };
                     case 'instagram': return { bg: 'bg-gradient-to-tr from-yellow-400 via-pink-500 to-purple-600 shadow-pink-500/20', icon: <FaInstagram size={28} className="text-white" /> };
                     case 'youtube': return { bg: 'bg-red-600 shadow-red-500/20', icon: <FaYoutube size={28} className="text-white" /> };
-                    case 'twitter': return { bg: 'bg-black shadow-gray-500/20', icon: <FaTwitter size={28} className="text-white" /> };
+                    case 'twitter': return { bg: 'bg-white shadow-gray-200/20', icon: <FaXTwitter size={28} className="text-black" /> };
                     case 'linkedin': return { bg: 'bg-blue-700 shadow-blue-500/20', icon: <FaLinkedin size={28} className="text-white" /> };
                     case 'pinterest': return { bg: 'bg-red-500 shadow-red-500/20', icon: <FaPinterest size={28} className="text-white" /> };
                     default: return { bg: 'bg-gray-800 shadow-gray-500/20', icon: <Lock size={28} className="text-white" /> };
@@ -194,7 +194,7 @@ function DashboardContent() {
                 <button 
                   type="submit" 
                   disabled={!authHandle || authLoading}
-                  className="bg-primary hover:opacity-90 text-white px-8 py-3.5 mt-2 rounded-xl font-bold flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed w-full shadow-lg shadow-primary/20 transition-all"
+                  className={`${platform === 'Twitter' ? 'bg-white text-black' : 'bg-primary text-white'} px-8 py-3.5 mt-2 rounded-xl font-bold flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed w-full shadow-lg transition-all`}
                 >
                   {authLoading ? <Loader2 className="animate-spin" size={18} /> : null}
                   {authLoading ? "Authenticating..." : "Log in"}
@@ -206,7 +206,7 @@ function DashboardContent() {
                   <div className="flex-grow border-t border-gray-800"></div>
                 </div>
 
-                <button type="button" className="text-sm text-primary hover:brightness-110 font-semibold mb-2 flex items-center gap-2 justify-center transition-all">
+                <button type="button" className={`text-sm ${platform === 'Twitter' ? 'text-white' : 'text-primary'} hover:brightness-110 font-semibold mb-2 flex items-center gap-2 justify-center transition-all`}>
                   Log in with {platform}
                 </button>
                 
@@ -218,7 +218,7 @@ function DashboardContent() {
             
             <div className="glass-card px-10 py-5 rounded-2xl max-w-md w-full text-center backdrop-blur-2xl">
               <p className="text-sm text-gray-400">
-                Don't have an account? <span className="text-primary font-semibold cursor-pointer hover:brightness-110 transition-all">Sign up</span>
+                Don't have an account? <span className={`${platform === 'Twitter' ? 'text-white' : 'text-primary'} font-semibold cursor-pointer hover:brightness-110 transition-all`}>Sign up</span>
               </p>
             </div>
           </div>
